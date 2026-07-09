@@ -1,6 +1,10 @@
 table FCT_TICKETS
 	lineageTag: 43240558-e2e8-4e40-a668-14feec940068
 
+	measure 'Total tickets' = COUNT(FCT_TICKETS[TICKET_ID])
+		formatString: 0
+		lineageTag: 7b760e50-83f2-4a3f-b664-ef6f190106d7
+
 	column TICKET_ID
 		dataType: string
 		lineageTag: 0eee5833-f6b0-4b0b-8d5d-a2a63a589901
