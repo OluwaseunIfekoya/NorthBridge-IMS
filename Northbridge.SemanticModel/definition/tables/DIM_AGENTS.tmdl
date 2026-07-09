@@ -1,0 +1,83 @@
+table DIM_AGENTS
+	lineageTag: 07e289c7-a425-4383-b673-cde01c90896e
+
+	column AGENT_ID
+		dataType: string
+		lineageTag: 97b09fe0-2e92-4a35-b4bb-ad0e1d21b383
+		summarizeBy: none
+		sourceColumn: AGENT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FULL_NAME
+		dataType: string
+		lineageTag: f563958b-4823-4792-9751-61beb6d5b045
+		summarizeBy: none
+		sourceColumn: FULL_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEAM_ID
+		dataType: string
+		lineageTag: 8ac03b19-6e2c-44ac-ae9d-a86a9ae23446
+		summarizeBy: none
+		sourceColumn: TEAM_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ROLE
+		dataType: string
+		lineageTag: cfcf54ba-d5fe-4499-bede-bdd615c04553
+		summarizeBy: none
+		sourceColumn: ROLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SPECIALISMS
+		dataType: string
+		lineageTag: 916b7598-5194-4089-9e60-f20455dbf5d9
+		summarizeBy: none
+		sourceColumn: SPECIALISMS
+
+		annotation SummarizationSetBy = Automatic
+
+	column HUB
+		dataType: string
+		lineageTag: 8604d604-2fef-4aeb-9e29-c9ab8971b1a5
+		summarizeBy: none
+		sourceColumn: HUB
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAILY_CAPACITY
+		dataType: string
+		lineageTag: d3da99fa-c251-48f6-aa60-dd76e3aa602b
+		summarizeBy: none
+		sourceColumn: DAILY_CAPACITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_ACTIVE
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4adace64-7187-4237-bf76-1cc153d9b549
+		summarizeBy: none
+		sourceColumn: IS_ACTIVE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_AGENTS = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("XRMTZJP-KY46997.snowflakecomputing.com","NORTHBRIDGE_WH",[Implementation="2.0"]),
+				    NORTHBRIDGE_IMS_Database = Source{[Name="NORTHBRIDGE_IMS",Kind="Database"]}[Data],
+				    REPORTING_Schema = NORTHBRIDGE_IMS_Database{[Name="REPORTING",Kind="Schema"]}[Data],
+				    DIM_AGENTS_Table = REPORTING_Schema{[Name="DIM_AGENTS",Kind="Table"]}[Data]
+				in
+				    DIM_AGENTS_Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

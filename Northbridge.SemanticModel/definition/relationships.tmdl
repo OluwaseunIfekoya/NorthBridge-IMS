@@ -1,0 +1,119 @@
+relationship b83fee25-0b74-46e8-8f8e-4ded14737fb4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_CLIENTS.CONTRACT_START_DATE
+	toColumn: LocalDateTable_009f873b-5ee7-4139-af31-6a604b093b40.Date
+
+relationship aa61bebe-d685-446d-8099-d57532ddfc70
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_CLIENTS.CONTRACT_END_DATE
+	toColumn: LocalDateTable_2f157f17-1d18-44c3-ac88-ef7066b019ef.Date
+
+relationship 1e54470e-5681-42c4-9118-de5a7d371596
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_DATE.DATE_KEY
+	toColumn: LocalDateTable_470faee4-46c5-4137-a0cc-1c6bf587696f.Date
+
+relationship 1f367d3b-e8ba-4d95-bb2d-2061bf537514
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_DATE.WEEK_START_DATE
+	toColumn: LocalDateTable_71f5f716-354b-4dd6-8e16-2f0ea6323251.Date
+
+relationship 9842a3c0-854f-4e4c-904f-ea67a6b14dc3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_DATE.WEEK_END_DATE
+	toColumn: LocalDateTable_ea06545d-48a5-43ed-82dc-5a88c27e815f.Date
+
+relationship e25d864b-c129-4d94-bd6c-6f03a7f8300e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_SLA.EFFECTIVE_FROM
+	toColumn: LocalDateTable_7284c578-f177-495b-a89e-081af491490e.Date
+
+relationship 918113c5-6b51-4dbf-9081-feea7932c4c3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FCT_ESCALATIONS.ESCALATED_AT
+	toColumn: LocalDateTable_9c0dec6c-b93f-42e6-b372-21a2a234b6f3.Date
+
+relationship 523e0da5-667f-4982-a5a0-66fe84a38a71
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FCT_TICKET_AUDIT.ACTION_AT
+	toColumn: LocalDateTable_710e47ad-0051-45d4-8606-1a705a32ae16.Date
+
+relationship 34d2b17d-45ca-4472-8cba-c4c2e773db72
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FCT_TICKET_AUDIT.ACTION_DATE
+	toColumn: LocalDateTable_895baa9d-4760-4e93-9023-ad6f73dfc185.Date
+
+relationship 41451bb4-5b21-44f7-8b0c-166611ca2bc2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FCT_TICKETS.CREATED_AT
+	toColumn: LocalDateTable_0a0b692a-0130-4c7a-94dc-66e46750243d.Date
+
+relationship 845d38aa-3c0d-4d8a-be9a-ebcd0358ed2b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FCT_TICKETS.FIRST_RESPONSE_AT
+	toColumn: LocalDateTable_d0cacecd-59f9-4802-8866-f764896c3135.Date
+
+relationship 98477f68-0624-42c9-a879-d8f7e1a49495
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FCT_TICKETS.RESOLVED_AT
+	toColumn: LocalDateTable_c69170ba-d531-4031-83a2-06ce42c48955.Date
+
+relationship fcb5aa77-29d8-4f67-ade0-ffdf36bd25dc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FCT_TICKETS.SLA_DUE_AT
+	toColumn: LocalDateTable_e647d24c-b626-4b6f-8200-ce9092a3d48c.Date
+
+relationship AutoDetected_427a6de8-c95f-421a-81d9-777069552e44
+	fromColumn: FCT_TICKET_AUDIT.CLIENT_ID
+	toColumn: DIM_CLIENTS.CLIENT_ID
+
+relationship AutoDetected_271dc9f8-cf59-4fae-b9ae-6d27571177f4
+	fromColumn: FCT_TICKETS.CLIENT_ID
+	toColumn: DIM_CLIENTS.CLIENT_ID
+
+relationship AutoDetected_f5a5ae2b-6160-4cc5-a54e-fc7689fc1f2c
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: FCT_ESCALATIONS.TICKET_ID
+	toColumn: FCT_TICKETS.TICKET_ID
+
+relationship AutoDetected_7a88e4ca-cc17-453f-badc-1e7bd856e1a7
+	isActive: false
+	fromColumn: FCT_TICKET_AUDIT.TICKET_ID
+	toColumn: FCT_TICKETS.TICKET_ID
+
+relationship 3a862142-26b7-0c7a-d8f2-d97ea1927bb3
+	fromColumn: FCT_TICKETS.PRIORITY_ID
+	toColumn: DIM_PRIORITY.PRIORITY_ID
+
+relationship aa586f5d-5df2-6ace-37c1-d91c4b3b320f
+	fromColumn: FCT_TICKETS.AGENT_ID
+	toColumn: DIM_AGENTS.AGENT_ID
+
+relationship fa50b4fb-2060-1a1d-a4f6-9ca5e9e0f278
+	fromColumn: FCT_TICKETS.CATEGORY_ID
+	toColumn: DIM_TICKET_CATEGORY.CATEGORY_ID
+
+relationship 66beee37-a7c6-1744-edea-34be22eebf78
+	fromColumn: FCT_TICKET_AUDIT.AGENT_ID
+	toColumn: DIM_AGENTS.AGENT_ID
+
+relationship 28718c60-ca4b-c4d6-db77-2a705a5d3572
+	fromColumn: FCT_TICKETS.CREATED_DATE_KEY
+	toColumn: DIM_DATE.DATE_KEY
+
+relationship da8aac4a-a8e9-9718-0e1e-d452b2ec9bae
+	isActive: false
+	fromColumn: FCT_TICKETS.RESOLVED_DATE_KEY
+	toColumn: DIM_DATE.DATE_KEY
+
+relationship 0900c30b-7a5c-9ce6-45e9-048a96f23f9c
+	isActive: false
+	fromColumn: FCT_TICKETS.SLA_DUE_DATE_KEY
+	toColumn: DIM_DATE.DATE_KEY
+
+relationship 6a69f15f-007b-195c-03b3-35e83f9f5f7c
+	isActive: false
+	fromColumn: FCT_TICKETS.FIRST_RESPONSE_DATE_KEY
+	toColumn: DIM_DATE.DATE_KEY
+

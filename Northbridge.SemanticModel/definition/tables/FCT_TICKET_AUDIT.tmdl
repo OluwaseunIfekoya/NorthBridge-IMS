@@ -1,0 +1,136 @@
+table FCT_TICKET_AUDIT
+	lineageTag: b16c11e3-a613-4db9-b52b-b6fbf699d0af
+
+	column LOG_ID
+		dataType: string
+		lineageTag: 92b43359-047b-4870-adb2-c6410bd44eab
+		summarizeBy: none
+		sourceColumn: LOG_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TICKET_ID
+		dataType: string
+		lineageTag: bc8c5e97-6964-4ee2-bcd2-03e717db6ebb
+		summarizeBy: none
+		sourceColumn: TICKET_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLIENT_ID
+		dataType: double
+		lineageTag: c8af3949-9ad8-41ac-8a1f-e143bb0674e9
+		summarizeBy: none
+		sourceColumn: CLIENT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AGENT_ID
+		dataType: double
+		lineageTag: 3d0aab8f-d39b-4f39-9e37-25d798d9b5ac
+		summarizeBy: none
+		sourceColumn: AGENT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ACTION_TYPE
+		dataType: string
+		lineageTag: c9b5b45f-0dee-4ab5-a55b-372c71d6862c
+		summarizeBy: none
+		sourceColumn: ACTION_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACTION_BY_ID
+		dataType: string
+		lineageTag: 82ea3548-4120-4f0f-8651-eebf5ad9e83a
+		summarizeBy: none
+		sourceColumn: ACTION_BY_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACTION_AT
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 39da638f-ca47-4d48-893e-ac732e9290e3
+		summarizeBy: none
+		sourceColumn: ACTION_AT
+
+		variation Variation
+			isDefault
+			relationship: 523e0da5-667f-4982-a5a0-66fe84a38a71
+			defaultHierarchy: LocalDateTable_710e47ad-0051-45d4-8606-1a705a32ae16.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PREVIOUS_VALUE
+		dataType: string
+		lineageTag: dad46153-9821-47b2-9f27-c07b79410029
+		summarizeBy: none
+		sourceColumn: PREVIOUS_VALUE
+
+		annotation SummarizationSetBy = Automatic
+
+	column NEW_VALUE
+		dataType: string
+		lineageTag: a7b3a901-96c7-4d2b-8ce9-d1b550de7a87
+		summarizeBy: none
+		sourceColumn: NEW_VALUE
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOTES
+		dataType: string
+		lineageTag: 900b45ae-1078-4cab-a16e-7fa2fb47635b
+		summarizeBy: none
+		sourceColumn: NOTES
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACTION_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a603c5a9-ad3e-40d5-9617-8282b8743870
+		summarizeBy: none
+		sourceColumn: ACTION_DATE
+
+		variation Variation
+			isDefault
+			relationship: 34d2b17d-45ca-4472-8cba-c4c2e773db72
+			defaultHierarchy: LocalDateTable_895baa9d-4760-4e93-9023-ad6f73dfc185.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column AUDIT_EVENT_COUNT
+		dataType: double
+		lineageTag: f0d984c8-7bb3-4b01-bd5e-a9368288d1c7
+		summarizeBy: sum
+		sourceColumn: AUDIT_EVENT_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FCT_TICKET_AUDIT = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("XRMTZJP-KY46997.snowflakecomputing.com","NORTHBRIDGE_WH",[Implementation="2.0"]),
+				    NORTHBRIDGE_IMS_Database = Source{[Name="NORTHBRIDGE_IMS",Kind="Database"]}[Data],
+				    REPORTING_Schema = NORTHBRIDGE_IMS_Database{[Name="REPORTING",Kind="Schema"]}[Data],
+				    FCT_TICKET_AUDIT_Table = REPORTING_Schema{[Name="FCT_TICKET_AUDIT",Kind="Table"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(FCT_TICKET_AUDIT_Table, each true),
+				    #"Replaced Value" = Table.ReplaceValue(#"Filtered Rows",null,"Created",Replacer.ReplaceValue,{"PREVIOUS_VALUE"})
+				in
+				    #"Replaced Value"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

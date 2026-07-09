@@ -1,0 +1,40 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DIM_AGENTS","DIM_CLIENTS","DIM_DATE","DIM_PRIORITY","DIM_SLA","DIM_TICKET_CATEGORY","FCT_ESCALATIONS","FCT_TICKET_AUDIT","FCT_TICKETS"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DIM_AGENTS
+ref table DIM_CLIENTS
+ref table DateTableTemplate_f6a8d8b5-2a4c-4bb6-9473-2e3614db18e9
+ref table LocalDateTable_009f873b-5ee7-4139-af31-6a604b093b40
+ref table LocalDateTable_2f157f17-1d18-44c3-ac88-ef7066b019ef
+ref table DIM_DATE
+ref table LocalDateTable_470faee4-46c5-4137-a0cc-1c6bf587696f
+ref table LocalDateTable_71f5f716-354b-4dd6-8e16-2f0ea6323251
+ref table LocalDateTable_ea06545d-48a5-43ed-82dc-5a88c27e815f
+ref table DIM_PRIORITY
+ref table DIM_SLA
+ref table LocalDateTable_7284c578-f177-495b-a89e-081af491490e
+ref table DIM_TICKET_CATEGORY
+ref table FCT_ESCALATIONS
+ref table LocalDateTable_9c0dec6c-b93f-42e6-b372-21a2a234b6f3
+ref table FCT_TICKET_AUDIT
+ref table LocalDateTable_710e47ad-0051-45d4-8606-1a705a32ae16
+ref table LocalDateTable_895baa9d-4760-4e93-9023-ad6f73dfc185
+ref table FCT_TICKETS
+ref table LocalDateTable_0a0b692a-0130-4c7a-94dc-66e46750243d
+ref table LocalDateTable_d0cacecd-59f9-4802-8866-f764896c3135
+ref table LocalDateTable_c69170ba-d531-4031-83a2-06ce42c48955
+ref table LocalDateTable_e647d24c-b626-4b6f-8200-ce9092a3d48c
+
+ref cultureInfo en-GB
+
