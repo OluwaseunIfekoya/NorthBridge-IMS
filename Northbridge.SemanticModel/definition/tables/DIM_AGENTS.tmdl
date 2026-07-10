@@ -73,9 +73,10 @@ table DIM_AGENTS
 				    Source = Snowflake.Databases("XRMTZJP-KY46997.snowflakecomputing.com","NORTHBRIDGE_WH",[Implementation="2.0"]),
 				    NORTHBRIDGE_IMS_Database = Source{[Name="NORTHBRIDGE_IMS",Kind="Database"]}[Data],
 				    REPORTING_Schema = NORTHBRIDGE_IMS_Database{[Name="REPORTING",Kind="Schema"]}[Data],
-				    DIM_AGENTS_Table = REPORTING_Schema{[Name="DIM_AGENTS",Kind="Table"]}[Data]
+				    DIM_AGENTS_Table = REPORTING_Schema{[Name="DIM_AGENTS",Kind="Table"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(DIM_AGENTS_Table, each true)
 				in
-				    DIM_AGENTS_Table
+				    #"Filtered Rows"
 
 	annotation PBI_NavigationStepName = Navigation
 
