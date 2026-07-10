@@ -5,6 +5,54 @@ table FCT_TICKETS
 		formatString: 0
 		lineageTag: 7b760e50-83f2-4a3f-b664-ef6f190106d7
 
+	measure 'Tickets Resolved Within SLA' = CALCULATE([Total Tickets], FCT_TICKETS[RESOLVED_WITHIN_SLA] = TRUE())
+		formatString: 0
+		lineageTag: 114ce83a-335d-4d3e-8896-3a91eef4325a
+
+	measure 'Total time to first response' = ```
+			SUM(FCT_TICKETS[FIRST_RESPONSE_MINUTES]) 
+			```
+		lineageTag: 8c22ab24-8b7d-4f73-85fb-c18c0e7f8720
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average first-response time' = DIVIDE([Total time to first response], [Total Tickets] * 60, 0)
+		lineageTag: d340b974-9dc1-4c55-8c07-ee75a8c7128d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SLA Compliance rate' = DIVIDE(FCT_TICKETS[Tickets Resolved Within SLA], [Total Tickets],0)
+		lineageTag: a39015ae-ec75-45b0-b4f3-736b262cc78d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Resolved tickets' = CALCULATE([Total tickets], FCT_TICKETS[STATUS] IN {"Resolved", "Closed"})
+		formatString: 0
+		lineageTag: d3a9a27c-9651-4b08-b987-8f910d4d5dad
+
+	measure 'Total Resolution Time (Hours)' = CALCULATE(SUM(FCT_TICKETS[RESOLUTION_HOURS_ACTUAL]), FCT_TICKETS[STATUS] IN {"Resolved", "Closed"})
+		lineageTag: c72e376b-a220-46b6-9b56-093f7587d13c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Resolution Time (Hours)' = DIVIDE([Total Resolution Time (Hours)], [Resolved tickets], 0)
+		lineageTag: 92a7bf59-dd3f-450e-b109-6f0600f626ed
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Escalated Tickets' = CALCULATE([Total tickets], FCT_TICKETS[ESCALATED_FLAG] = TRUE())
+		formatString: 0
+		lineageTag: 9c61f834-b5d5-4177-a3eb-5ff533376ff4
+
+	measure 'Escalation Rate' = DIVIDE([Escalated Tickets], [Total tickets], 0)
+		lineageTag: 59aa1bda-5a04-4f9b-9628-921d5d34c36b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ticket Backlog' = CALCULATE([Total tickets], NOT(FCT_TICKETS[STATUS] IN {"Resolved", "Closed"}))
+		formatString: 0
+		lineageTag: 60746c89-3a30-4c5c-8d54-aa5a5a5858d0
+
 	column TICKET_ID
 		dataType: string
 		lineageTag: 0eee5833-f6b0-4b0b-8d5d-a2a63a589901
