@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "NorthBridge IMS"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3e32ec89-d4fc-4bcb-b208-04f0ccc07d29"
+  }
+}

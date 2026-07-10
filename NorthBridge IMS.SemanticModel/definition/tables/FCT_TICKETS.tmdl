@@ -1,0 +1,398 @@
+table FCT_TICKETS
+	lineageTag: 43240558-e2e8-4e40-a668-14feec940068
+
+	measure 'Total tickets' = COUNT(FCT_TICKETS[TICKET_ID])
+		formatString: 0
+		lineageTag: 7b760e50-83f2-4a3f-b664-ef6f190106d7
+
+	measure 'Tickets Resolved Within SLA' = CALCULATE([Total Tickets], FCT_TICKETS[RESOLVED_WITHIN_SLA] = TRUE())
+		formatString: 0
+		lineageTag: 114ce83a-335d-4d3e-8896-3a91eef4325a
+
+	measure 'Total time to first response' = ```
+			SUM(FCT_TICKETS[FIRST_RESPONSE_MINUTES]) 
+			```
+		lineageTag: 8c22ab24-8b7d-4f73-85fb-c18c0e7f8720
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average first-response time' = DIVIDE([Total time to first response], [Total Tickets] * 60, 0)
+		lineageTag: d340b974-9dc1-4c55-8c07-ee75a8c7128d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SLA Compliance rate' = DIVIDE(FCT_TICKETS[Tickets Resolved Within SLA], [Total Tickets],0)
+		lineageTag: a39015ae-ec75-45b0-b4f3-736b262cc78d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Resolved tickets' = CALCULATE([Total tickets], FCT_TICKETS[STATUS] IN {"Resolved"})
+		formatString: 0
+		lineageTag: d3a9a27c-9651-4b08-b987-8f910d4d5dad
+
+	measure 'Total Resolution Time (Hours)' = CALCULATE(SUM(FCT_TICKETS[RESOLUTION_HOURS_ACTUAL]), FCT_TICKETS[STATUS] IN {"Resolved", "Closed"})
+		lineageTag: c72e376b-a220-46b6-9b56-093f7587d13c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Resolution Time (Hours)' = DIVIDE([Total Resolution Time (Hours)], [Resolved tickets], 0)
+		lineageTag: 92a7bf59-dd3f-450e-b109-6f0600f626ed
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Escalated Tickets' = CALCULATE([Total tickets], FCT_TICKETS[ESCALATED_FLAG] = TRUE())
+		formatString: 0
+		lineageTag: 9c61f834-b5d5-4177-a3eb-5ff533376ff4
+
+	measure 'Escalation Rate' = DIVIDE([Escalated Tickets], [Total tickets], 0)
+		lineageTag: 59aa1bda-5a04-4f9b-9628-921d5d34c36b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ticket Backlog' = CALCULATE([Total tickets], NOT(FCT_TICKETS[STATUS] IN {"Closed"}))
+		formatString: 0
+		lineageTag: 60746c89-3a30-4c5c-8d54-aa5a5a5858d0
+
+	measure 'Closed tickets' = CALCULATE([Total tickets], FCT_TICKETS[STATUS] IN {"Closed"})
+		formatString: 0
+		lineageTag: 2ee338f8-77ab-437d-8a8a-1861c4f3d739
+
+	measure 'SLA Breached' = CALCULATE(DISTINCTCOUNT(FCT_TICKETS[TICKET_ID]), FCT_TICKETS[SLA_BREACHED] = TRUE())
+		formatString: 0
+		lineageTag: d2f08f5f-2fef-4431-86e5-d8d3bccf18c3
+
+	measure 'SLA Breach Rate' = DIVIDE([SLA Breached], [Total tickets], 0)
+		lineageTag: 65c77b53-78c0-4f5f-9980-bb205d6ca01d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TICKET_ID
+		dataType: string
+		lineageTag: 0eee5833-f6b0-4b0b-8d5d-a2a63a589901
+		summarizeBy: none
+		sourceColumn: TICKET_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TICKET_REFERENCE
+		dataType: string
+		lineageTag: c4f4a3b8-1cfc-4e84-a3a4-18b3e4b4d067
+		summarizeBy: none
+		sourceColumn: TICKET_REFERENCE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLIENT_ID
+		dataType: double
+		lineageTag: f37d8ede-3660-4979-a751-ccb4742b11e2
+		summarizeBy: none
+		sourceColumn: CLIENT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AGENT_ID
+		dataType: double
+		lineageTag: 6cf27f55-eb25-4f2a-aa0d-62f445ddefc6
+		summarizeBy: none
+		sourceColumn: AGENT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PRIORITY_ID
+		dataType: double
+		lineageTag: bdcb6bdd-2bbb-42b5-8048-b0d5f66511d9
+		summarizeBy: none
+		sourceColumn: PRIORITY_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CATEGORY_ID
+		dataType: double
+		lineageTag: fabc349c-39f6-4aec-ae4e-f7e81ef03a9e
+		summarizeBy: none
+		sourceColumn: CATEGORY_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CREATED_DATE_KEY
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 38fa053a-44af-4055-9f6e-673fadb94ce9
+		summarizeBy: none
+		sourceColumn: CREATED_DATE_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FIRST_RESPONSE_DATE_KEY
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: db441df9-b539-4c0a-a1fd-aa6dda6e4016
+		summarizeBy: none
+		sourceColumn: FIRST_RESPONSE_DATE_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RESOLVED_DATE_KEY
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 19412ef9-dfa3-4142-9eac-a7d5d415fbc0
+		summarizeBy: none
+		sourceColumn: RESOLVED_DATE_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SLA_DUE_DATE_KEY
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9f606e40-65e5-4808-8606-bb23ff4c47e1
+		summarizeBy: none
+		sourceColumn: SLA_DUE_DATE_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CREATED_AT
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1407e7ec-fa26-4f69-940a-8e62685ba614
+		summarizeBy: none
+		sourceColumn: CREATED_AT
+
+		variation Variation
+			isDefault
+			relationship: 41451bb4-5b21-44f7-8b0c-166611ca2bc2
+			defaultHierarchy: LocalDateTable_0a0b692a-0130-4c7a-94dc-66e46750243d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column FIRST_RESPONSE_AT
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8d1d7eda-4c3b-4656-a268-bd6f08cca2a0
+		summarizeBy: none
+		sourceColumn: FIRST_RESPONSE_AT
+
+		variation Variation
+			isDefault
+			relationship: 845d38aa-3c0d-4d8a-be9a-ebcd0358ed2b
+			defaultHierarchy: LocalDateTable_d0cacecd-59f9-4802-8866-f764896c3135.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column RESOLVED_AT
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: aa696442-9d72-46c6-8d73-0ddc64ee4b28
+		summarizeBy: none
+		sourceColumn: RESOLVED_AT
+
+		variation Variation
+			isDefault
+			relationship: 98477f68-0624-42c9-a879-d8f7e1a49495
+			defaultHierarchy: LocalDateTable_c69170ba-d531-4031-83a2-06ce42c48955.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SLA_DUE_AT
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 53f8dc5c-237a-45d9-9c62-c160e2cea872
+		summarizeBy: none
+		sourceColumn: SLA_DUE_AT
+
+		variation Variation
+			isDefault
+			relationship: fcb5aa77-29d8-4f67-ade0-ffdf36bd25dc
+			defaultHierarchy: LocalDateTable_e647d24c-b626-4b6f-8200-ce9092a3d48c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATIENT_REF
+		dataType: string
+		lineageTag: c2ec6058-12f3-4bfc-b0ce-957510d67e52
+		summarizeBy: none
+		sourceColumn: PATIENT_REF
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHANNEL
+		dataType: string
+		lineageTag: 8fa6be94-6306-487f-a014-d23ddfe44a2e
+		summarizeBy: none
+		sourceColumn: CHANNEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS
+		dataType: string
+		lineageTag: 5eadfeff-1951-4a4a-8897-7a71c5511474
+		summarizeBy: none
+		sourceColumn: STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONTRACT_TIER
+		dataType: string
+		lineageTag: b944dc11-38f2-431e-bd4e-96823fa9ab43
+		summarizeBy: none
+		sourceColumn: CONTRACT_TIER
+
+		annotation SummarizationSetBy = Automatic
+
+	column FIRST_RESPONSE_HOURS
+		dataType: double
+		lineageTag: 8ee1e50c-ee60-4c16-bea6-afec00ccf1ae
+		summarizeBy: sum
+		sourceColumn: FIRST_RESPONSE_HOURS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RESOLUTION_HOURS
+		dataType: double
+		lineageTag: adce9a99-a848-4fb3-9089-1083831f16f7
+		summarizeBy: sum
+		sourceColumn: RESOLUTION_HOURS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ESCALATION_TRIGGER_HOURS
+		dataType: double
+		lineageTag: f53328d8-089e-43ed-98ad-4a68c1086c7f
+		summarizeBy: sum
+		sourceColumn: ESCALATION_TRIGGER_HOURS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FIRST_RESPONSE_MINUTES
+		dataType: double
+		lineageTag: 20ec145c-868a-45b7-9389-6cf86aa19a89
+		summarizeBy: sum
+		sourceColumn: FIRST_RESPONSE_MINUTES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RESOLUTION_MINUTES
+		dataType: double
+		lineageTag: ed70242e-be69-41cf-82a8-157ff14a83fc
+		summarizeBy: sum
+		sourceColumn: RESOLUTION_MINUTES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RESOLUTION_HOURS_ACTUAL
+		dataType: double
+		lineageTag: 23b28741-a8a0-48f1-b873-5cca0cdac3e6
+		summarizeBy: sum
+		sourceColumn: RESOLUTION_HOURS_ACTUAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RESPONDED_WITHIN_SLA
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5c873505-7af0-4d2a-a06f-75e0aecfe13a
+		summarizeBy: none
+		sourceColumn: RESPONDED_WITHIN_SLA
+
+		annotation SummarizationSetBy = Automatic
+
+	column RESOLVED_WITHIN_SLA
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 35713419-7fae-4d21-a999-68b8cf3b1439
+		summarizeBy: none
+		sourceColumn: RESOLVED_WITHIN_SLA
+
+		annotation SummarizationSetBy = Automatic
+
+	column TICKET_AGE_DAYS
+		dataType: double
+		lineageTag: d602f2f9-57ec-4f7d-a53f-86c6b2baa84f
+		summarizeBy: sum
+		sourceColumn: TICKET_AGE_DAYS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SLA_BREACHED
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b97cf165-e2b6-472e-9efe-b1355479af75
+		summarizeBy: none
+		sourceColumn: SLA_BREACHED
+
+		annotation SummarizationSetBy = Automatic
+
+	column SLA_BREACH_COUNT
+		dataType: double
+		lineageTag: 1df44fba-2ada-4fc0-997a-8ecbd4ea206b
+		summarizeBy: sum
+		sourceColumn: SLA_BREACH_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ESCALATED_FLAG
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c2cf5617-7623-465c-b78c-d966f6973bd1
+		summarizeBy: none
+		sourceColumn: ESCALATED_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+	column TICKET_COUNT
+		dataType: double
+		lineageTag: c0a93abe-dbb7-47e7-ad69-98c966d6cdd6
+		summarizeBy: sum
+		sourceColumn: TICKET_COUNT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FCT_TICKETS = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("XRMTZJP-KY46997.snowflakecomputing.com","NORTHBRIDGE_WH",[Implementation="2.0"]),
+				    NORTHBRIDGE_IMS_Database = Source{[Name="NORTHBRIDGE_IMS",Kind="Database"]}[Data],
+				    REPORTING_Schema = NORTHBRIDGE_IMS_Database{[Name="REPORTING",Kind="Schema"]}[Data],
+				    FCT_TICKETS_Table = REPORTING_Schema{[Name="FCT_TICKETS",Kind="Table"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(FCT_TICKETS_Table, each true)
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
