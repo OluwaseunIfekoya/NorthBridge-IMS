@@ -1,0 +1,162 @@
+table DIM_DATE
+	lineageTag: 52fa2daa-73e0-4bc7-93c9-b74e5798e7d2
+
+	column DATE_KEY
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 688cf64b-d7ee-4c79-b996-6ef7a1b40793
+		summarizeBy: none
+		sourceColumn: DATE_KEY
+
+		variation Variation
+			isDefault
+			relationship: 1e54470e-5681-42c4-9118-de5a7d371596
+			defaultHierarchy: LocalDateTable_470faee4-46c5-4137-a0cc-1c6bf587696f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column YEAR
+		dataType: double
+		lineageTag: ed48d601-8903-408e-a284-4b3bad9f62e6
+		summarizeBy: sum
+		sourceColumn: YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUARTER
+		dataType: double
+		lineageTag: de49d398-ec74-4ee2-9428-1c5008e07bf2
+		summarizeBy: sum
+		sourceColumn: QUARTER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MONTH
+		dataType: double
+		lineageTag: cca889b1-dff9-4a1b-a0fa-221d9609afdd
+		summarizeBy: sum
+		sourceColumn: MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MONTH_NAME
+		dataType: string
+		lineageTag: 0e2c6ae1-8979-4dae-8bf2-a5c6e8e0dfa3
+		summarizeBy: none
+		sourceColumn: MONTH_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column WEEK
+		dataType: double
+		lineageTag: 93064f3e-e2b3-47c1-a8e9-495a4e5e80b8
+		summarizeBy: sum
+		sourceColumn: WEEK
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DAY
+		dataType: double
+		lineageTag: 77cd1ccf-3071-4f30-a2f1-9fcd91ad6a34
+		summarizeBy: sum
+		sourceColumn: DAY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DAY_NAME
+		dataType: string
+		lineageTag: 3d6ff339-89d6-4cb3-aa1e-1a3dc3f20c7c
+		summarizeBy: none
+		sourceColumn: DAY_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column YEAR_MONTH
+		dataType: string
+		lineageTag: c58e4df9-6c5e-42c6-8d89-43f77a24f9ef
+		summarizeBy: none
+		sourceColumn: YEAR_MONTH
+
+		annotation SummarizationSetBy = Automatic
+
+	column WEEK_START_DATE
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9da209a9-d5a0-4e92-955c-7aede1bf1e89
+		summarizeBy: none
+		sourceColumn: WEEK_START_DATE
+
+		variation Variation
+			isDefault
+			relationship: 1f367d3b-e8ba-4d95-bb2d-2061bf537514
+			defaultHierarchy: LocalDateTable_71f5f716-354b-4dd6-8e16-2f0ea6323251.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column WEEK_END_DATE
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5f0c9a7e-8bfb-4810-abfa-d31aea706455
+		summarizeBy: none
+		sourceColumn: WEEK_END_DATE
+
+		variation Variation
+			isDefault
+			relationship: 9842a3c0-854f-4e4c-904f-ea67a6b14dc3
+			defaultHierarchy: LocalDateTable_ea06545d-48a5-43ed-82dc-5a88c27e815f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column FISCAL_YEAR
+		dataType: double
+		lineageTag: ecb0d8c4-2230-4aab-ba15-bfbd0122fc86
+		summarizeBy: sum
+		sourceColumn: FISCAL_YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FISCAL_QUARTER
+		dataType: string
+		lineageTag: f355c952-1189-4a39-a244-410437c4728c
+		summarizeBy: none
+		sourceColumn: FISCAL_QUARTER
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_WEEKEND
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 390623fe-e90a-419f-8fef-ea6ad57ee15f
+		summarizeBy: none
+		sourceColumn: IS_WEEKEND
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_DATE = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("XRMTZJP-KY46997.snowflakecomputing.com","NORTHBRIDGE_WH",[Implementation="2.0"]),
+				    NORTHBRIDGE_IMS_Database = Source{[Name="NORTHBRIDGE_IMS",Kind="Database"]}[Data],
+				    REPORTING_Schema = NORTHBRIDGE_IMS_Database{[Name="REPORTING",Kind="Schema"]}[Data],
+				    DIM_DATE_Table = REPORTING_Schema{[Name="DIM_DATE",Kind="Table"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(DIM_DATE_Table, each true)
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

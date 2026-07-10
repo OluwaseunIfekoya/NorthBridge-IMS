@@ -1,0 +1,183 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "73ffbbaa563464d7b44d",
+  "position": {
+    "x": 162.8032345013477,
+    "y": 522.911051212938,
+    "z": 14001,
+    "height": 268.4636118598383,
+    "width": 756.87331536388137,
+    "tabOrder": 14002
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "DIM_DATE"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "DATE_KEY"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Year"
+                }
+              },
+              "queryRef": "DIM_DATE.DATE_KEY.Variation.Date Hierarchy.Year",
+              "nativeQueryRef": "DATE_KEY Year",
+              "active": false
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "DIM_DATE"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "DATE_KEY"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Quarter"
+                }
+              },
+              "queryRef": "DIM_DATE.DATE_KEY.Variation.Date Hierarchy.Quarter",
+              "nativeQueryRef": "DATE_KEY Quarter",
+              "active": false
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "DIM_DATE"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "DATE_KEY"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Month"
+                }
+              },
+              "queryRef": "DIM_DATE.DATE_KEY.Variation.Date Hierarchy.Month",
+              "nativeQueryRef": "DATE_KEY Month",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "DIM_DATE"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "DATE_KEY"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
+                    }
+                  },
+                  "Level": "Day"
+                }
+              },
+              "queryRef": "DIM_DATE.DATE_KEY.Variation.Date Hierarchy.Day",
+              "nativeQueryRef": "DATE_KEY Day",
+              "active": false
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FCT_TICKETS"
+                    }
+                  },
+                  "Property": "Total tickets"
+                }
+              },
+              "queryRef": "FCT_TICKETS.Total tickets",
+              "nativeQueryRef": "Total tickets"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FCT_TICKETS"
+                    }
+                  },
+                  "Property": "Tickets Resolved Within SLA"
+                }
+              },
+              "queryRef": "FCT_TICKETS.Tickets Resolved Within SLA",
+              "nativeQueryRef": "Tickets Resolved Within SLA"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0.4
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "FCT_TICKETS.Tickets Resolved Within SLA"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
