@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 365,
+        "y": 163
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 494.02495311674625,
+            "y": 0
+          },
+          "nodeIndex": "DIM_AGENTS",
+          "nodeLineageTag": "07e289c7-a425-4383-b673-cde01c90896e",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 755,
+            "y": 0
+          },
+          "nodeIndex": "DIM_CLIENTS",
+          "nodeLineageTag": "dd297a72-47ed-400c-8712-b6f43383f543",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1274.0249531167462,
+            "y": 0
+          },
+          "nodeIndex": "DIM_DATE",
+          "nodeLineageTag": "52fa2daa-73e0-4bc7-93c9-b74e5798e7d2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 244.02495311674625,
+            "y": 0
+          },
+          "nodeIndex": "DIM_PRIORITY",
+          "nodeLineageTag": "1e8a6092-af8c-4187-ac2f-0bdc48507839",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "DIM_SLA",
+          "nodeLineageTag": "1c319c35-339b-4161-a549-4c89ac06b044",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1008.0249531167462,
+            "y": 2
+          },
+          "nodeIndex": "DIM_TICKET_CATEGORY",
+          "nodeLineageTag": "500dd0aa-224e-4fcf-bbcc-54e2e6b277e9",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 160,
+            "y": 408.51049070133581
+          },
+          "nodeIndex": "FCT_ESCALATIONS",
+          "nodeLineageTag": "f2a1fcc2-6b36-413d-bdfc-060d76f781c2",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1283.1837532114555,
+            "y": 408
+          },
+          "nodeIndex": "FCT_TICKET_AUDIT",
+          "nodeLineageTag": "b16c11e3-a613-4db9-b52b-b6fbf699d0af",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 534.9901915608109,
+            "y": 498.79806148365157
+          },
+          "nodeIndex": "FCT_TICKETS",
+          "nodeLineageTag": "43240558-e2e8-4e40-a668-14feec940068",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,59 @@
+table DIM_TICKET_CATEGORY
+	lineageTag: 500dd0aa-224e-4fcf-bbcc-54e2e6b277e9
+
+	column CATEGORY_ID
+		dataType: string
+		lineageTag: 385ddfb7-5963-4f27-a280-d29ae5c3b2c9
+		summarizeBy: none
+		sourceColumn: CATEGORY_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORY_NAME
+		dataType: string
+		lineageTag: aefaac54-ec2a-4dfb-a346-9307a7762260
+		summarizeBy: none
+		sourceColumn: CATEGORY_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column DEFAULT_PRIORITY_ID
+		dataType: string
+		lineageTag: 393a5988-9027-41b4-8b85-481c803e8bc3
+		summarizeBy: none
+		sourceColumn: DEFAULT_PRIORITY_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column REQUIRES_SPECIALIST
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5e590dd3-f6c0-4dd4-8650-c824f57f43cc
+		summarizeBy: none
+		sourceColumn: REQUIRES_SPECIALIST
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRIPTION
+		dataType: string
+		lineageTag: f9ca0090-50ff-453f-90a9-7c7e11f16f52
+		summarizeBy: none
+		sourceColumn: DESCRIPTION
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_TICKET_CATEGORY = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("XRMTZJP-KY46997.snowflakecomputing.com","NORTHBRIDGE_WH",[Implementation="2.0"]),
+				    NORTHBRIDGE_IMS_Database = Source{[Name="NORTHBRIDGE_IMS",Kind="Database"]}[Data],
+				    REPORTING_Schema = NORTHBRIDGE_IMS_Database{[Name="REPORTING",Kind="Schema"]}[Data],
+				    DIM_TICKET_CATEGORY_Table = REPORTING_Schema{[Name="DIM_TICKET_CATEGORY",Kind="Table"]}[Data]
+				in
+				    DIM_TICKET_CATEGORY_Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

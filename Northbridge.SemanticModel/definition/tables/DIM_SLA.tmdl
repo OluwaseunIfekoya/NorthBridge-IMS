@@ -1,0 +1,88 @@
+table DIM_SLA
+	lineageTag: 1c319c35-339b-4161-a549-4c89ac06b044
+
+	column SLA_ID
+		dataType: string
+		lineageTag: 46c17ab8-540d-4a1e-90ea-661fd80fe5c6
+		summarizeBy: none
+		sourceColumn: SLA_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONTRACT_TIER
+		dataType: string
+		lineageTag: 3525c492-896a-4caa-9cd1-80560914bdc9
+		summarizeBy: none
+		sourceColumn: CONTRACT_TIER
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRIORITY_ID
+		dataType: string
+		lineageTag: e6e58629-38df-4527-a3c0-6afbd1829101
+		summarizeBy: none
+		sourceColumn: PRIORITY_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FIRST_RESPONSE_HOURS
+		dataType: double
+		lineageTag: 6d43b904-4b21-491f-990a-7fc50c32c5fa
+		summarizeBy: sum
+		sourceColumn: FIRST_RESPONSE_HOURS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RESOLUTION_HOURS
+		dataType: double
+		lineageTag: b412dc7b-2b12-4a12-920b-9474c98b2f28
+		summarizeBy: sum
+		sourceColumn: RESOLUTION_HOURS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ESCALATION_TRIGGER_HOURS
+		dataType: double
+		lineageTag: 0b0751a0-e293-404c-a01c-c9910ec0ab85
+		summarizeBy: sum
+		sourceColumn: ESCALATION_TRIGGER_HOURS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EFFECTIVE_FROM
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7dbf590a-1948-437e-8bb5-6c74b7f23701
+		summarizeBy: none
+		sourceColumn: EFFECTIVE_FROM
+
+		variation Variation
+			isDefault
+			relationship: e25d864b-c129-4d94-bd6c-6f03a7f8300e
+			defaultHierarchy: LocalDateTable_7284c578-f177-495b-a89e-081af491490e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition DIM_SLA = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("XRMTZJP-KY46997.snowflakecomputing.com","NORTHBRIDGE_WH",[Implementation="2.0"]),
+				    NORTHBRIDGE_IMS_Database = Source{[Name="NORTHBRIDGE_IMS",Kind="Database"]}[Data],
+				    REPORTING_Schema = NORTHBRIDGE_IMS_Database{[Name="REPORTING",Kind="Schema"]}[Data],
+				    DIM_SLA_Table = REPORTING_Schema{[Name="DIM_SLA",Kind="Table"]}[Data]
+				in
+				    DIM_SLA_Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

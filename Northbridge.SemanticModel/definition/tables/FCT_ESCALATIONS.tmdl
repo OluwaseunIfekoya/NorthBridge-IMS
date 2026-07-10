@@ -1,0 +1,92 @@
+table FCT_ESCALATIONS
+	lineageTag: f2a1fcc2-6b36-413d-bdfc-060d76f781c2
+
+	column ESCALATION_ID
+		dataType: string
+		lineageTag: 441b07f6-0768-42e4-89cc-9cbfdac1b73a
+		summarizeBy: none
+		sourceColumn: ESCALATION_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TICKET_ID
+		dataType: string
+		lineageTag: 188dbae4-fb38-4a85-a0a7-f64e63e52e55
+		summarizeBy: none
+		sourceColumn: TICKET_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FROM_AGENT_ID
+		dataType: double
+		lineageTag: a658abb0-06c1-4e85-bace-73158f7d159f
+		summarizeBy: count
+		sourceColumn: FROM_AGENT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TO_AGENT_ID
+		dataType: double
+		lineageTag: 21ea19d7-cf98-40c4-bda4-66a111f33091
+		summarizeBy: count
+		sourceColumn: TO_AGENT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ESCALATION_REASON
+		dataType: string
+		lineageTag: d98d1237-5bbf-4a69-9fb7-b293f025e6f2
+		summarizeBy: none
+		sourceColumn: ESCALATION_REASON
+
+		annotation SummarizationSetBy = Automatic
+
+	column ESCALATED_AT
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5155de79-10d6-424b-8058-4c4eb656d236
+		summarizeBy: none
+		sourceColumn: ESCALATED_AT
+
+		variation Variation
+			isDefault
+			relationship: 918113c5-6b51-4dbf-9081-feea7932c4c3
+			defaultHierarchy: LocalDateTable_9c0dec6c-b93f-42e6-b372-21a2a234b6f3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column FROM_AGENT_NAME
+		dataType: string
+		lineageTag: fe01678e-aaaf-430f-bab0-bbea8e4b75c6
+		summarizeBy: none
+		sourceColumn: FROM_AGENT_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column TO_AGENT_NAME
+		dataType: string
+		lineageTag: 79c4cf3c-5696-4e0d-b511-099a23107abe
+		summarizeBy: none
+		sourceColumn: TO_AGENT_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FCT_ESCALATIONS = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("XRMTZJP-KY46997.snowflakecomputing.com","NORTHBRIDGE_WH",[Implementation="2.0"]),
+				    NORTHBRIDGE_IMS_Database = Source{[Name="NORTHBRIDGE_IMS",Kind="Database"]}[Data],
+				    REPORTING_Schema = NORTHBRIDGE_IMS_Database{[Name="REPORTING",Kind="Schema"]}[Data],
+				    FCT_ESCALATIONS_Table = REPORTING_Schema{[Name="FCT_ESCALATIONS",Kind="Table"]}[Data]
+				in
+				    FCT_ESCALATIONS_Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

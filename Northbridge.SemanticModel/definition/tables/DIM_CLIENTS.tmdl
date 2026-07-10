@@ -1,0 +1,120 @@
+table DIM_CLIENTS
+	lineageTag: dd297a72-47ed-400c-8712-b6f43383f543
+
+	column CLIENT_ID
+		dataType: double
+		lineageTag: d49968f0-6a6e-4e36-a86e-c7a49b7ddec8
+		summarizeBy: none
+		sourceColumn: CLIENT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CLIENT_NAME
+		dataType: string
+		lineageTag: 422fba39-9cae-4839-903f-0841286b849e
+		summarizeBy: none
+		sourceColumn: CLIENT_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLIENT_TYPE
+		dataType: string
+		lineageTag: 893302e8-1ac1-4cd8-ad3c-575c7ff7df72
+		summarizeBy: none
+		sourceColumn: CLIENT_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONTRACT_TIER
+		dataType: string
+		lineageTag: 258346e5-6c13-48e7-9787-ee6266c8b52b
+		summarizeBy: none
+		sourceColumn: CONTRACT_TIER
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACCOUNT_MANAGER_ID
+		dataType: double
+		lineageTag: 3a8c1da7-8f56-475c-b9e6-4474d316994e
+		summarizeBy: count
+		sourceColumn: ACCOUNT_MANAGER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REGION
+		dataType: string
+		lineageTag: e3b789a3-c1a3-4ae7-824d-b9bb6427521d
+		summarizeBy: none
+		sourceColumn: REGION
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONTRACT_START_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4570f9de-9234-4c9d-bd92-82ec0057dfde
+		summarizeBy: none
+		sourceColumn: CONTRACT_START_DATE
+
+		variation Variation
+			isDefault
+			relationship: b83fee25-0b74-46e8-8f8e-4ded14737fb4
+			defaultHierarchy: LocalDateTable_009f873b-5ee7-4139-af31-6a604b093b40.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CONTRACT_END_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 54bf6f26-1834-47e8-9197-7ef0cab761a5
+		summarizeBy: none
+		sourceColumn: CONTRACT_END_DATE
+
+		variation Variation
+			isDefault
+			relationship: aa61bebe-d685-446d-8099-d57532ddfc70
+			defaultHierarchy: LocalDateTable_2f157f17-1d18-44c3-ac88-ef7066b019ef.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SLA_CREDIT_CLAUSE
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 92d28e9c-169e-44c5-8b1e-23cf1e21a84f
+		summarizeBy: none
+		sourceColumn: SLA_CREDIT_CLAUSE
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_ACTIVE
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f6a4c9db-cc32-4745-981a-2bb27f0f6623
+		summarizeBy: none
+		sourceColumn: IS_ACTIVE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_CLIENTS = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("XRMTZJP-KY46997.snowflakecomputing.com","NORTHBRIDGE_WH",[Implementation="2.0"]),
+				    NORTHBRIDGE_IMS_Database = Source{[Name="NORTHBRIDGE_IMS",Kind="Database"]}[Data],
+				    REPORTING_Schema = NORTHBRIDGE_IMS_Database{[Name="REPORTING",Kind="Schema"]}[Data],
+				    DIM_CLIENTS_Table = REPORTING_Schema{[Name="DIM_CLIENTS",Kind="Table"]}[Data]
+				in
+				    DIM_CLIENTS_Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

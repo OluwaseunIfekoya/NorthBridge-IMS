@@ -1,0 +1,42 @@
+table DIM_PRIORITY
+	lineageTag: 1e8a6092-af8c-4187-ac2f-0bdc48507839
+
+	column PRIORITY_ID
+		dataType: string
+		lineageTag: 7b2c4c7c-7d7d-483e-a5b8-14203bc5fbc6
+		summarizeBy: none
+		sourceColumn: PRIORITY_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRIORITY_LABEL
+		dataType: string
+		lineageTag: 6c9768e2-9b92-4395-940a-e6de0226d3f1
+		summarizeBy: none
+		sourceColumn: PRIORITY_LABEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRIPTION
+		dataType: string
+		lineageTag: f2ed21e7-7675-46db-bc1a-c28f0aa6c918
+		summarizeBy: none
+		sourceColumn: DESCRIPTION
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_PRIORITY = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("XRMTZJP-KY46997.snowflakecomputing.com","NORTHBRIDGE_WH",[Implementation="2.0"]),
+				    NORTHBRIDGE_IMS_Database = Source{[Name="NORTHBRIDGE_IMS",Kind="Database"]}[Data],
+				    REPORTING_Schema = NORTHBRIDGE_IMS_Database{[Name="REPORTING",Kind="Schema"]}[Data],
+				    DIM_PRIORITY_Table = REPORTING_Schema{[Name="DIM_PRIORITY",Kind="Table"]}[Data]
+				in
+				    DIM_PRIORITY_Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
